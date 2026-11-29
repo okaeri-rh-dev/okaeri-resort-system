@@ -103,6 +103,19 @@ _Avoid_: Paid flag, verification status
 A booking's total price minus its counted payments.
 _Avoid_: Remaining amount, due
 
+### Guests
+
+**Guest**:
+A person who books a stay. One guest can have many bookings; each booking also keeps its own copy of the guest's name and contact.
+_Avoid_: Customer, client
+
+**Repeat guest**:
+A guest with two or more bookings.
+_Avoid_: VIP, returning customer
+
+**Anonymized guest**:
+A guest whose name, contact details, notes and payment proofs were removed from the guest, their bookings and the audit trail. Amounts and dates stay.
+
 ### Reaching the resort
 
 **Contact channel**:

@@ -451,7 +451,6 @@ const GuestsTableComponent: React.FC<GuestsTableProps> = ({
       columnFilters,
       columnVisibility,
       expanded,
-      pagination: { pageIndex: 0, pageSize: 10 },
     },
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
