@@ -1,9 +1,11 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
+import type { ThemeSetting } from "@/components/patterns";
+
 interface UIStore {
-  theme: "light" | "dark" | "system";
-  setTheme: (theme: "light" | "dark" | "system") => void;
+  theme: ThemeSetting;
+  setTheme: (theme: ThemeSetting) => void;
 }
 
 export const useUIStore = create<UIStore>()(
@@ -37,7 +39,7 @@ export const useUIStore = create<UIStore>()(
 
 // Initialize theme on app start; index.html has already applied the class before first paint
 export const initializeTheme = () => {
-  const savedTheme = localStorage.getItem("theme") as "light" | "dark" | "system" | null;
+  const savedTheme = localStorage.getItem("theme") as ThemeSetting | null;
   useUIStore.getState().setTheme(savedTheme || "system");
 
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
