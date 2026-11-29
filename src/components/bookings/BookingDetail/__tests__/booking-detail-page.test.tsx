@@ -602,6 +602,28 @@ describe("BookingDetailPage", () => {
     expect(screen.getByLabelText("Internal note")).toHaveValue("Draft");
   });
 
+  it("keeps the sheet open while a save runs, and shows a refusal when it settles", async () => {
+    let refuseSave = (_error: Error) => {};
+    updateBooking.mutateAsync.mockReturnValue(
+      new Promise((_resolve, reject) => (refuseSave = reject))
+    );
+    renderPage();
+
+    await userEvent.click(screen.getByRole("button", { name: "Edit notes" }));
+    await userEvent.type(screen.getByLabelText("Internal note"), "Draft");
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    for (const close of screen.getAllByRole("button", { name: "Close" })) {
+      await userEvent.click(close);
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    }
+    refuseSave(new Error("A cancelled booking allows only its internal note to change"));
+
+    const sheet = within(await screen.findByRole("dialog", { name: "Edit notes" }));
+    expect(await sheet.findByText("Nothing was saved")).toBeInTheDocument();
+  });
+
   it("drops unsaved changes when staff leave from the Close button", async () => {
     renderPage();
 
