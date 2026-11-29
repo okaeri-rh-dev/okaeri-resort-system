@@ -106,7 +106,7 @@ _Avoid_: Remaining amount, due
 ### Guests
 
 **Guest**:
-A person who books a stay. One guest can have many bookings; each booking also keeps its own copy of the guest's name and contact.
+A person who books a stay. One guest can have many bookings; each booking also keeps its own copy of the guest's name and contact. A change to the guest also changes that copy on every booking of the guest, except anonymized bookings.
 _Avoid_: Customer, client
 
 **Repeat guest**:
