@@ -59,6 +59,7 @@ interface EditSheetProps {
 interface EditFormProps extends Omit<EditSheetProps, "open"> {
   onRequestClose: () => void;
   onDirtyChange: (isDirty: boolean) => void;
+  onSavingChange: (isSaving: boolean) => void;
 }
 
 // SheetContent mounts the form only while open, so a closed sheet drops unsaved changes
@@ -69,8 +70,14 @@ function EditSheet({
   body: EditFormBody,
 }: EditSheetProps & { body: ComponentType<EditFormProps> }) {
   const [isDirty, setIsDirty] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [confirmingLeave, setConfirmingLeave] = useState(false);
-  const requestClose = () => (isDirty ? setConfirmingLeave(true) : onClose());
+  // While a save runs the sheet stays open, so a refusal has a place to show
+  const requestClose = () => {
+    if (isSaving) return;
+    if (isDirty) setConfirmingLeave(true);
+    else onClose();
+  };
 
   return (
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && requestClose()}>
@@ -80,6 +87,7 @@ function EditSheet({
           onClose={onClose}
           onRequestClose={requestClose}
           onDirtyChange={setIsDirty}
+          onSavingChange={setIsSaving}
         />
       </SheetContent>
       <LeaveWithoutSavingDialog
@@ -100,6 +108,7 @@ function EditForm<TValues extends FieldValues>({
   onClose,
   onRequestClose,
   onDirtyChange,
+  onSavingChange,
   title,
   form,
   save,
@@ -114,8 +123,9 @@ function EditForm<TValues extends FieldValues>({
   children: ReactNode;
 }) {
   const [refusal, setRefusal] = useState<string | null>(null);
-  const { isDirty } = form.formState;
+  const { isDirty, isSubmitting } = form.formState;
   useEffect(() => onDirtyChange(isDirty), [isDirty, onDirtyChange]);
+  useEffect(() => onSavingChange(isSubmitting), [isSubmitting, onSavingChange]);
 
   const onSubmit = async (values: TValues) => {
     setRefusal(null);
