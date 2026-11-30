@@ -5,6 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { DetailPageSkeleton } from "@/components/entity-detail/DetailPageSkeleton";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { GuestsSwitcher, PrototypeGuestPage } from "@/components/guests/prototype-496";
 import { Button } from "@/components/patterns";
 import { guestDetailQuery } from "@/hooks/useGuests";
 import { recentRecordAuditLogsQuery } from "@/lib/audit-hooks";
@@ -79,12 +80,28 @@ export const Route = createFileRoute("/admin/guests/$guestId/")({
 function GuestDetailComponent() {
   const { guestId } = Route.useParams();
   const { data: guest } = useSuspenseQuery(guestDetailQuery(guestId));
+  const variant = Route.useSearch().variant ?? "A";
+  const navigate = Route.useNavigate();
+  const switcher = (
+    <GuestsSwitcher
+      current={variant}
+      onChange={(key) => void navigate({ search: { variant: key } })}
+    />
+  );
+  if (variant !== "old")
+    return (
+      <>
+        <PrototypeGuestPage variant={variant as "A" | "B" | "C"} guest={guest} />
+        {switcher}
+      </>
+    );
 
   return (
     <ErrorBoundary level="page">
       <Suspense fallback={<DetailPageSkeleton />}>
         <GuestDetailPage guest={guest} guestId={guestId} />
       </Suspense>
+      {switcher}
     </ErrorBoundary>
   );
 }

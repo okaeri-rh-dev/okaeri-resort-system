@@ -4,6 +4,7 @@ import { createFileRoute, Outlet, useNavigate, useParams } from "@tanstack/react
 import { z } from "zod";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { GuestsSwitcher, PrototypeGuestsList } from "@/components/guests/prototype-496";
 import { TableSkeleton } from "@/components/patterns";
 import { requireManager } from "@/lib/route-guards";
 import type { Guest } from "@/types";
@@ -16,6 +17,8 @@ const GuestsTable = lazy(() =>
 const guestsSearchSchema = z.object({
   search: z.string().optional(),
   page: z.number().optional(),
+  guest: z.string().optional(),
+  variant: z.string().optional(),
 });
 
 export const Route = createFileRoute("/admin/guests")({
@@ -31,6 +34,7 @@ function GuestsPage() {
   const params = useParams({ strict: false });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const isDetailView = !!(params as any).guestId;
+  const variant = Route.useSearch().variant ?? "A";
 
   // Navigate to dedicated detail and edit routes instead of using modals
   const handleViewGuest = (guest: Guest) => {
@@ -49,6 +53,17 @@ function GuestsPage() {
       </ErrorBoundary>
     );
   }
+
+  if (variant !== "old")
+    return (
+      <>
+        <PrototypeGuestsList variant={variant as "A" | "B" | "C"} />
+        <GuestsSwitcher
+          current={variant}
+          onChange={(key) => void navigate({ to: "/admin/guests", search: { variant: key } })}
+        />
+      </>
+    );
 
   // Otherwise, render the guests table page
   return (
