@@ -3,7 +3,14 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
-import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@/components/patterns";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  PasswordInput,
+} from "@/components/patterns";
 import { updatePasswordWithAudit } from "@/lib/auth-password-reset";
 import { supabaseAuth } from "@/lib/supabase";
 
@@ -152,9 +159,9 @@ export function ResetPasswordForm() {
             <label htmlFor="password" className="mb-1 block text-sm font-medium">
               New Password
             </label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
+              autoComplete="new-password"
               name="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -169,9 +176,9 @@ export function ResetPasswordForm() {
             <label htmlFor="confirmPassword" className="mb-1 block text-sm font-medium">
               Confirm Password
             </label>
-            <Input
+            <PasswordInput
               id="confirmPassword"
-              type="password"
+              autoComplete="new-password"
               name="confirm-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

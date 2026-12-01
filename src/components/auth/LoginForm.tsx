@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
   Input,
+  PasswordInput,
 } from "@/components/patterns";
 import { RESORT_NAME } from "@/config/settings";
 import { supabaseAuth } from "@/lib/supabase";
@@ -132,9 +133,9 @@ export function LoginForm({ onSuccess, registered, confirmed }: LoginFormProps) 
             <label htmlFor="password" className="mb-1 block text-sm font-medium">
               Password
             </label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
+              autoComplete="current-password"
               name="password-login"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
