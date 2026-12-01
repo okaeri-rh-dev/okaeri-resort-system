@@ -61,6 +61,7 @@ export { TableSkeleton, type TableSkeletonProps } from "./TableSkeleton";
 export { FormSkeleton, type FormSkeletonProps } from "./FormSkeleton";
 export { SortableHeader, type SortableHeaderProps } from "./SortableHeader";
 export { TableSearch, type TableSearchProps } from "./TableSearch";
+export { PasswordInput, type PasswordInputProps } from "./PasswordInput";
 export { FilterPopover, type FilterPopoverProps } from "./FilterPopover";
 export { FilterBar, type FilterBarProps } from "./FilterBar";
 export { TablePagination, type TablePaginationProps } from "./TablePagination";

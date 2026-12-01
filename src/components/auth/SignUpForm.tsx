@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
   Input,
+  PasswordInput,
 } from "@/components/patterns";
 
 export function SignUpForm() {
@@ -164,9 +165,8 @@ export function SignUpForm() {
             <label htmlFor="password" className="mb-1 block text-sm font-medium">
               Password
             </label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               name="password-signup"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -182,9 +182,8 @@ export function SignUpForm() {
             <label htmlFor="confirm-password" className="mb-1 block text-sm font-medium">
               Confirm Password
             </label>
-            <Input
+            <PasswordInput
               id="confirm-password"
-              type="password"
               name="confirm-password-signup"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
