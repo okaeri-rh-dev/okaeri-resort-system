@@ -110,8 +110,12 @@ A person who books a stay. One guest can have many bookings; each booking also k
 _Avoid_: Customer, client
 
 **Repeat guest**:
-A guest with two or more bookings.
+A guest with two or more confirmed bookings. Pending and cancelled bookings do not count.
 _Avoid_: VIP, returning customer
+
+**Total spent**:
+The sum of the totals of a guest's confirmed bookings.
+_Avoid_: Revenue, lifetime value
 
 **Anonymized guest**:
 A guest whose name, contact details, notes and payment proofs were removed from the guest, their bookings and the audit trail. Amounts and dates stay.
