@@ -81,9 +81,8 @@ export function RelatedEntityLink({ type, id, label, badge, className }: Related
 
   return (
     <Link
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      to={routeTo as any}
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      to={routeTo}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- route and param key vary with `type`; the router cannot type a computed key
       params={{ [paramKey]: id } as any}
       className={cn(
         "text-primary inline-flex items-center gap-2 font-medium hover:underline",

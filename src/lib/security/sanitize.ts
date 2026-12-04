@@ -377,8 +377,7 @@ export function sanitizeFormData<T extends Record<string, unknown>>(
     }
     // Handle nested objects recursively
     else if (typeof value === "object" && !Array.isArray(value) && !(value instanceof Date)) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      sanitized[key] = sanitizeFormData(value as any, config);
+      sanitized[key] = sanitizeFormData(value as Record<string, unknown>, config);
     }
     // Handle arrays of strings
     else if (Array.isArray(value)) {

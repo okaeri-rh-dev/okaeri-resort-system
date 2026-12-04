@@ -29,8 +29,7 @@ export const Route = createFileRoute("/admin/guests")({
 function GuestsPage() {
   const navigate = useNavigate();
   const params = useParams({ strict: false });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const isDetailView = !!(params as any).guestId;
+  const isDetailView = !!params.guestId;
 
   // Navigate to dedicated detail and edit routes instead of using modals
   const handleViewGuest = (guest: Guest) => {

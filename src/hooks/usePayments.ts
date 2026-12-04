@@ -33,6 +33,7 @@ export const paymentDetailQuery = (paymentId: string) =>
             check_in,
             check_out,
             total_amount,
+            payment_status,
             guest_id,
             guest_name,
             guest:guests(guest_name, email, phone_number)

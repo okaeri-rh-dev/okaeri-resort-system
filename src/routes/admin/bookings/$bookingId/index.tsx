@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ComponentProps } from "react";
 
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -86,8 +86,7 @@ function BookingDetailComponent() {
     <ErrorBoundary level="page">
       <Suspense fallback={<DetailPageSkeleton />}>
         <BookingDetailPage
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          booking={booking as any}
+          booking={booking as ComponentProps<typeof BookingDetailPage>["booking"]}
           bookingId={bookingId}
           editing={edit}
           // replace, and the kept state, leave the back link's history as it was

@@ -60,8 +60,7 @@ export const bookingHistoryQuery = (bookingId: string) =>
 const auditLogsQuery = (filters?: AuditLogFilters) =>
   queryOptions<AuditLogQueryResult, Error>({
     queryKey: auditKeys.list(filters),
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    queryFn: () => db.auditLogs.all(filters as any), // Type cast needed due to Supabase query builder limitations
+    queryFn: () => db.auditLogs.all(filters),
     staleTime: AUDIT_CACHE_CONFIG.STALE_TIME,
     gcTime: AUDIT_CACHE_CONFIG.CACHE_TIME,
     retry: AUDIT_CACHE_CONFIG.RETRY,
