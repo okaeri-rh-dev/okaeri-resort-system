@@ -1,12 +1,11 @@
 // src/components/expenses/ExpenseDetail/index.tsx
 
-import { DollarSign, FileText, Home, Image, StickyNote } from "lucide-react";
+import { DollarSign, FileText, Image, StickyNote } from "lucide-react";
 
 import {
   DetailAuditSection,
   formatCurrency,
   formatFullDate,
-  RelatedEntityLink,
   truncate,
 } from "@/components/entity-detail";
 import {
@@ -16,19 +15,16 @@ import {
   DetailSection,
   StatusBadge,
 } from "@/components/patterns";
-import type { Expense, Unit } from "@/types";
+import type { expenseDetailQuery } from "@/hooks/useExpenses";
 
 /**
  * Props for ExpenseDetailPage component
  * Data is passed from the route loader
  */
+type ExpenseDetail = Awaited<ReturnType<ReturnType<typeof expenseDetailQuery>["queryFn"] & {}>>;
+
 interface ExpenseDetailPageProps {
-  expense: Expense & {
-    unit?: Unit;
-    unit_id?: string;
-    created_by?: string;
-    created_by_name?: string;
-  };
+  expense: ExpenseDetail;
   expenseId: string;
 }
 
@@ -81,9 +77,6 @@ export function ExpenseDetailPage({ expense, expenseId }: ExpenseDetailPageProps
               value={formatFullDate(expense.date)}
               emphasis="strong"
             />
-            {expense.created_by_name && (
-              <DetailField label="Created By" value={expense.created_by_name} emphasis="strong" />
-            )}
           </div>
         </div>
       </DetailSection>
@@ -96,30 +89,7 @@ export function ExpenseDetailPage({ expense, expenseId }: ExpenseDetailPageProps
           </p>
         </DetailSection>
       )}
-
-      {/* 3. Related Unit Section (Conditional) */}
-      {expense.unit && expense.unit_id && (
-        <DetailSection title="Related Cabin" icon={<Home className="h-5 w-5" />}>
-          <div className="@container">
-            <div className="grid grid-cols-1 gap-6 @lg:grid-cols-2">
-              <DetailField
-                label="Cabin"
-                value={
-                  <RelatedEntityLink
-                    type="unit"
-                    id={expense.unit_id}
-                    label={expense.unit.unit_name}
-                    badge={expense.unit.unit_code}
-                  />
-                }
-              />
-              <DetailField label="Cabin Type" value={expense.unit.unit_type} emphasis="strong" />
-            </div>
-          </div>
-        </DetailSection>
-      )}
-
-      {/* 4. Receipt Section (Conditional) */}
+      {/* 3. Receipt Section (Conditional) */}
       {expense.receipt_url && (
         <DetailSection title="Receipt" icon={<Image className="h-5 w-5" />}>
           <div className="space-y-4">
@@ -153,14 +123,14 @@ export function ExpenseDetailPage({ expense, expenseId }: ExpenseDetailPageProps
         </DetailSection>
       )}
 
-      {/* 5. Internal Notes Section (Conditional) */}
+      {/* 4. Internal Notes Section (Conditional) */}
       {expense.notes && (
         <DetailSection title="Internal Notes" icon={<StickyNote className="h-5 w-5" />}>
           <p className="text-foreground text-sm break-words whitespace-pre-wrap">{expense.notes}</p>
         </DetailSection>
       )}
 
-      {/* 6. Audit Trail Section */}
+      {/* 5. Audit Trail Section */}
       <DetailAuditSection entityType="expense" entityId={expenseId} />
     </DetailPageLayout>
   );
