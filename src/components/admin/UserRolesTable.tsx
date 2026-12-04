@@ -23,7 +23,7 @@ import {
   TableSkeleton,
 } from "@/components/patterns";
 import { useAllRoles } from "@/hooks/useRoleManagement";
-import { getRoleDisplayName, type AppRole } from "@/lib/audit-roles";
+import { getRoleDisplayName, type AppRole, type AuditRole } from "@/lib/audit-roles";
 import { formatDate } from "@/lib/utils";
 
 // ============================================
@@ -197,8 +197,7 @@ export function UserRolesTable({ onUpdateRole, onDeactivateRole }: UserRolesTabl
 // ============================================
 
 function RoleBadge({ role }: { role: string }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const displayName = getRoleDisplayName(role as any);
+  const displayName = getRoleDisplayName(role as AuditRole | "none");
 
   return <StatusBadge tone="neutral">{displayName}</StatusBadge>;
 }

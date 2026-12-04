@@ -252,17 +252,15 @@ export function MultiUnitGuestBookingForm() {
         } else {
           let errorMsg = "Booking failed";
           if (isObject(result)) {
-            if (hasProperty(result, "error")) {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              const errorValue = (result as any).error;
+            if ("error" in result) {
+              const errorValue = result.error;
               if (isObject(errorValue) && hasProperty(errorValue, "message")) {
                 errorMsg = String(errorValue.message);
               } else {
                 errorMsg = String(errorValue);
               }
-            } else if (hasProperty(result, "message")) {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              errorMsg = String((result as any).message);
+            } else if ("message" in result) {
+              errorMsg = String(result.message);
             }
           }
           throw new Error(errorMsg);

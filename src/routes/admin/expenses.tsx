@@ -42,8 +42,7 @@ export const Route = createFileRoute("/admin/expenses")({
 function ExpensesPage() {
   const navigate = useNavigate();
   const params = useParams({ strict: false });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const isDetailView = !!(params as any).expenseId;
+  const isDetailView = !!params.expenseId;
   const [showExpenseForm, setShowExpenseForm] = useState(false);
 
   // Navigate to dedicated detail and edit routes instead of using modals

@@ -60,8 +60,7 @@ const bookingListQuery = () =>
 
       if (error) throw new Error(handleSupabaseError(error));
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return data?.map((dbBooking) => adaptBookingFromDB(dbBooking as any)) || []; // Type cast needed for DB -> App conversion
+      return data?.map((dbBooking) => adaptBookingFromDB(dbBooking)) || [];
     },
     staleTime: 5 * 60_000,
     // New online bookings show without a reload

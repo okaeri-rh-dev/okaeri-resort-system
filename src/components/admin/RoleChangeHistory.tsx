@@ -15,7 +15,7 @@ import {
 } from "@/components/patterns";
 import { useRoleHistory } from "@/hooks/useRoleManagement";
 import { auditActorLabel } from "@/lib/audit-display";
-import { getRoleDisplayName } from "@/lib/audit-roles";
+import { getRoleDisplayName, type AuditRole } from "@/lib/audit-roles";
 import { formatDate } from "@/lib/utils";
 import type { AuditLog } from "@/types/audit.types";
 
@@ -231,8 +231,7 @@ function RoleChangeEntry({ entry, isLast }: { entry: AuditLog; isLast: boolean }
 // ============================================
 
 function RoleBadgeInline({ role }: { role: string }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const displayName = getRoleDisplayName(role as any);
+  const displayName = getRoleDisplayName(role as AuditRole | "none");
 
   return <StatusBadge tone="neutral">{displayName}</StatusBadge>;
 }
