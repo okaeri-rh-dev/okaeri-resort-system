@@ -31,7 +31,7 @@ export const bookingDetailQuery = (bookingId: string) =>
     queryFn: async () => {
       const { data, error } = await db.bookings.byId(bookingId);
       if (error) throwDetailLoadError(error, "booking");
-      return data;
+      return adaptBookingFromDB(data);
     },
     staleTime: 30000,
   });
