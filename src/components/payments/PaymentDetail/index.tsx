@@ -17,18 +17,17 @@ import {
   DetailSection,
   StatusBadge,
 } from "@/components/patterns";
+import type { paymentDetailQuery } from "@/hooks/usePayments";
 import { statusBadgeProps } from "@/lib/status-tone";
-import type { Booking, Guest, Payment } from "@/types";
 
 /**
  * Props for PaymentDetailPage component
  * Data is passed from the route loader
  */
+type PaymentDetail = Awaited<ReturnType<ReturnType<typeof paymentDetailQuery>["queryFn"] & {}>>;
+
 interface PaymentDetailPageProps {
-  payment: Payment & {
-    booking?: Booking & { guest?: Guest };
-    payment_status?: string;
-  };
+  payment: PaymentDetail;
   paymentId: string;
 }
 
@@ -64,7 +63,7 @@ export function PaymentDetailPage({ payment, paymentId }: PaymentDetailPageProps
         { label: "Payments", to: "/admin/payments" },
         { label: `Payment #${displayPaymentId}` },
       ]}
-      status={<StatusBadge {...statusBadgeProps(payment.payment_status, "Pending")} />}
+      status={<StatusBadge {...statusBadgeProps(payment.booking?.payment_status, "Pending")} />}
       editRoute={{
         to: "/admin/payments/$paymentId/edit",
         params: { paymentId },
@@ -85,7 +84,9 @@ export function PaymentDetailPage({ payment, paymentId }: PaymentDetailPageProps
             />
             <DetailField
               label="Status"
-              value={<StatusBadge {...statusBadgeProps(payment.payment_status, "Pending")} />}
+              value={
+                <StatusBadge {...statusBadgeProps(payment.booking?.payment_status, "Pending")} />
+              }
             />
             <DetailField
               label="Payment Date"

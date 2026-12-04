@@ -83,8 +83,7 @@ function PaymentDetailComponent() {
   return (
     <ErrorBoundary level="page">
       <Suspense fallback={<DetailPageSkeleton />}>
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-        <PaymentDetailPage payment={payment as any} paymentId={paymentId} />
+        <PaymentDetailPage payment={payment} paymentId={paymentId} />
       </Suspense>
     </ErrorBoundary>
   );
