@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentProps } from "react";
+import { lazy, Suspense } from "react";
 
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -83,10 +83,7 @@ function ExpenseDetailComponent() {
   return (
     <ErrorBoundary level="page">
       <Suspense fallback={<DetailPageSkeleton />}>
-        <ExpenseDetailPage
-          expense={expense as ComponentProps<typeof ExpenseDetailPage>["expense"]}
-          expenseId={expenseId}
-        />
+        <ExpenseDetailPage expense={expense} expenseId={expenseId} />
       </Suspense>
     </ErrorBoundary>
   );
